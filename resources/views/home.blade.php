@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 
     <style>
         :root {
@@ -751,6 +752,50 @@
             padding-left: 4px;
         }
 
+        .brand-mark {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #ffffff;
+            background: #A90F32;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(169, 15, 50, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .brand-mark svg {
+            width: 38px;
+            height: 38px;
+        }
+
+        .brand-mark:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 24px rgba(169, 15, 50, 0.3);
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-brand strong {
+            display: block;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .footer-brand span {
+            display: block;
+            color: #aeb1c2;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
         .copyright {
             padding-top: 22px;
             border-top: 1px solid #33333c;
@@ -910,6 +955,163 @@
                 transition-duration: .01ms !important;
             }
         }
+
+        /* THEME TOGGLE */
+
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--white);
+            color: var(--dark);
+            font-size: 21px;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* DARK MODE */
+
+        body[data-theme="dark"] {
+            --dark: #f4f4f7;
+            --muted: #aaaab8;
+            --white: #22222e;
+            --background: #171720;
+            --border: #353542;
+            --primary-light: #3b202a;
+            --shadow: 0 15px 45px rgba(0, 0, 0, .25);
+
+            color-scheme: dark;
+        }
+
+        body[data-theme="dark"] .navbar.scrolled {
+            background: rgba(29, 29, 40, .94);
+        }
+
+        body[data-theme="dark"] .brand-text strong {
+            color: #f4f4f7;
+        }
+
+        body[data-theme="dark"] .brand-text small {
+            color: #aaaab8;
+        }
+
+        body[data-theme="dark"] .nav-links {
+            color: #d0ced8;
+        }
+
+        body[data-theme="dark"] .btn-outline {
+            background: #22222e;
+            color: #f4f4f7;
+            border-color: #41414f;
+        }
+
+        body[data-theme="dark"] .btn-outline:hover {
+            color: #ff718b;
+            border-color: #ff718b;
+        }
+
+        body[data-theme="dark"] .theme-toggle {
+            background: #292936;
+            color: #ffd166;
+            border-color: #41414f;
+        }
+
+        body[data-theme="dark"] .hero {
+            background:
+                radial-gradient(circle at 85% 25%, #43212e 0, transparent 28%),
+                radial-gradient(circle at 5% 90%, #30202b 0, transparent 30%),
+                #171720;
+        }
+
+        body[data-theme="dark"] .hero::before {
+            border-color: rgba(255,255,255,.08);
+        }
+
+        body[data-theme="dark"] .hero h1 {
+            color: #f4f4f7;
+        }
+
+        body[data-theme="dark"] .eyebrow {
+            background: #3b202a;
+            color: #ff8198;
+        }
+
+        body[data-theme="dark"] .visual-center,
+        body[data-theme="dark"] .floating-card,
+        body[data-theme="dark"] .feature-card,
+        body[data-theme="dark"] .job-card {
+            background: #252532;
+            color: #f4f4f7;
+            border-color: #393947;
+        }
+
+        body[data-theme="dark"] .visual-center > div[style] {
+            background: #38232d !important;
+        }
+
+        body[data-theme="dark"] .profile-avatar {
+            background: #472532;
+        }
+
+        body[data-theme="dark"] .progress {
+            background: #41414e;
+        }
+
+        body[data-theme="dark"] .section {
+            background: #171720;
+        }
+
+        body[data-theme="dark"] .jobs-section {
+            background: #1d1d28;
+        }
+
+        body[data-theme="dark"] .jobs-section .job-type {
+            background: #3b202a;
+            color: #ff8198;
+        }
+
+        body[data-theme="dark"] .feature-icon,
+        body[data-theme="dark"] .company-icon {
+            background: #3b202a;
+            color: #ff8198;
+        }
+
+        body[data-theme="dark"] .section-heading h2,
+        body[data-theme="dark"] .jobs-heading h2 {
+            color: #f4f4f7;
+        }
+
+        body[data-theme="dark"] .nav-links.active {
+            background: #252532;
+            border-color: #393947;
+        }
+
+        body[data-theme="dark"] .footer-column a:hover {
+            color: #ffffff;
+        }
+
+        /* RESPONSIVE THEME BUTTON */
+
+        @media(max-width: 700px) {
+            .nav-actions {
+                gap: 7px;
+            }
+
+            .theme-toggle {
+                width: 38px;
+                height: 38px;
+            }
+        }
+
     </style>
 </head>
 
@@ -956,10 +1158,18 @@
             </div>
 
             <div class="nav-actions">
-                <a href="#login" class="btn btn-outline">Masuk</a>
-                <a href="#daftar" class="btn btn-primary">
-                    Mulai Sekarang →
-                </a>
+                <button class="theme-toggle" id="themeToggle"
+                    type="button" aria-label="Aktifkan mode gelap"
+                    title="Ganti tema">
+                    <span id="themeIcon">☾</span>
+                </button>
+
+                @guest
+                    <a href="{{ route('login') }}" class="btn btn-outline">Masuk</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary">Mulai Sekarang</a>
+                @else
+                    <a href="{{ route('dashboard') }}" class="btn btn-primary">Dashboard</a>
+                @endguest
             </div>
 
             <button class="menu-toggle" id="menuToggle"
@@ -1226,7 +1436,7 @@
                 melalui SI-PKOM.
             </p>
 
-            <a href="#login" class="btn">
+            <a href="{{ route('login') }}" class="btn">
                 Bergabung Sekarang →
             </a>
 
@@ -1241,18 +1451,27 @@
             <div class="footer-grid">
 
                 <div class="footer-brand">
-                    <a href="{{ route('home') }}" class="brand">
-                        <div class="brand-icon">S</div>
-                        <div>
-                            SI-PKOM
-                            <small style="color:#aaa9b2;">PUSAT KARIER MAHASISWA</small>
-                        </div>
-                    </a>
+                    <div class="brand-mark">
+                        <svg viewBox="0 0 64 64" aria-hidden="true">
+                            <path d="M43 19H24C17 19 14 23 14 28C14 33 18 36 24 36H39C45 36 49 39 49 44C49 49 45 53 39 53H18"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+                            <path d="M39 14H52V27M52 14L42 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="3.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+                        </svg>
+                    </div>
 
-                    <p>
-                        Sistem Informasi Pusat Karier dan Pengembangan
-                        Kompetensi Mahasiswa Pendidikan Ilmu Komputer.
-                    </p>
+                    <div>
+                        <strong>SI-PKOM</strong>
+                        <span>PUSAT KARIER MAHASISWA</span>
+                    </div>
                 </div>
 
                 <div class="footer-column">
@@ -1322,6 +1541,44 @@
         document.querySelectorAll('.reveal').forEach(element => {
             observer.observe(element);
         });
+
+        // LIGHT MODE & DARK MODE
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function applyTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+
+            themeIcon.textContent = theme === 'dark' ? '☀' : '☾';
+
+            themeToggle.setAttribute(
+                'aria-label',
+                theme === 'dark'
+                    ? 'Aktifkan mode terang'
+                    : 'Aktifkan mode gelap'
+            );
+
+            document.querySelector('meta[name="theme-color"]')
+                .setAttribute(
+                    'content',
+                    theme === 'dark' ? '#171720' : '#a30d26'
+                );
+
+            localStorage.setItem('si-pkom-theme', theme);
+        }
+
+        // Ambil tema yang pernah dipilih
+        const savedTheme = localStorage.getItem('si-pkom-theme') || 'light';
+
+        applyTheme(savedTheme);
+
+        // Ganti tema ketika tombol diklik
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+
+            applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
     </script>
 
 </body>

@@ -6,5 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Competency extends Model
 {
-    //
+    protected $fillable = [
+        'student_profile_id',
+        'name',
+        'category',
+        'level',
+        'description',
+    ];
+
+    public function studentProfile()
+    {
+        return $this->belongsTo(StudentProfile::class);
+    }
 }
